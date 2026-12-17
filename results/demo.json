@@ -1,0 +1,39 @@
+{
+ "Wuling_Hongguang_Mini_EV_rear_Dongguan_China_12_May_2024.jpg": {
+  "found": 1,
+  "scores": [
+   0.83
+  ],
+  "size_px": [
+   1280,
+   719
+  ],
+  "by_hand": 0
+ },
+ "quad_versus_box": {
+  "quad_share_of_photo": 0.015852094923504867,
+  "box_share_of_photo": 0.018776077885952713,
+  "grow_quad": 0.5,
+  "grow_box": 0.4
+ },
+ "BYD_Qin_EV_Facelift_Taxi_Sanming_01_2022-07-20.jpg": {
+  "found": 1,
+  "scores": [
+   0.82
+  ],
+  "size_px": [
+   1280,
+   960
+  ],
+  "by_hand": 1
+ },
+ "Wuling_Hongguang_Mini_EV_Sanming_01_2022-08-22.jpg": {
+  "found": 0,
+  "scores": [],
+  "size_px": [
+   1280,
+   998
+  ],
+  "by_hand": 1
+ }
+}

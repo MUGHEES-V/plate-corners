@@ -72,7 +72,7 @@ def main() -> int:
         out = out.copy()
         outline(out, quads, (30, 200, 60))
         outline(out, by_hand, (255, 140, 0))
-        save(a.out / (Path(name).stem + ".jpg"), out)
+        save(a.out / item["media"], out)
         if quads and not by_hand and name.startswith("Wuling_Hongguang_Mini_EV_rear"):
             # quad blur and box blur side by side, both at their own tuned growth
             x0, y0, x1, y1 = crop_around(rgb, quads[:1], 60)

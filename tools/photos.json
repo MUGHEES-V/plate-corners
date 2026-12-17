@@ -7,7 +7,8 @@
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Wuling_Hongguang_Mini_EV_rear,_Dongguan_China_12_May_2024.jpg",
   "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Wuling_Hongguang_Mini_EV_rear,_Dongguan_China_12_May_2024.jpg/1280px-Wuling_Hongguang_Mini_EV_rear,_Dongguan_China_12_May_2024.jpg",
-  "sha256": "4452ccd3c87cb79bafb1a08442828f0fa1df84efbee3128ab2cbb94bb56acf07"
+  "sha256": "4452ccd3c87cb79bafb1a08442828f0fa1df84efbee3128ab2cbb94bb56acf07",
+  "media": "working_rear.jpg"
  },
  {
   "file": "BYD_Qin_EV_Facelift_Taxi_Sanming_01_2022-07-20.jpg",
@@ -17,7 +18,8 @@
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
   "page": "https://commons.wikimedia.org/wiki/File:BYD_Qin_EV_Facelift_Taxi_Sanming_01_2022-07-20.jpg",
   "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/BYD_Qin_EV_Facelift_Taxi_Sanming_01_2022-07-20.jpg/1280px-BYD_Qin_EV_Facelift_Taxi_Sanming_01_2022-07-20.jpg",
-  "sha256": "ab644041fb8e798c61f8285bd53cf60b3e46cb274e70dbf916e9c52cd9caca8b"
+  "sha256": "ab644041fb8e798c61f8285bd53cf60b3e46cb274e70dbf916e9c52cd9caca8b",
+  "media": "working_taxi.jpg"
  },
  {
   "file": "Wuling_Hongguang_Mini_EV_Sanming_01_2022-08-22.jpg",
@@ -27,6 +29,7 @@
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Wuling_Hongguang_Mini_EV_Sanming_01_2022-08-22.jpg",
   "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Wuling_Hongguang_Mini_EV_Sanming_01_2022-08-22.jpg/1280px-Wuling_Hongguang_Mini_EV_Sanming_01_2022-08-22.jpg",
-  "sha256": "366c33b58cbee7c1e297fb462ec61de232dd5d5e92edf38db01b32a0aab87116"
+  "sha256": "366c33b58cbee7c1e297fb462ec61de232dd5d5e92edf38db01b32a0aab87116",
+  "media": "failure_angled.jpg"
  }
 ]
