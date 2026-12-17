@@ -44,7 +44,7 @@ def test_threshold_and_duplicates():
     heat = np.zeros((48, 80), np.float32)
     off = np.zeros((8, 48, 80), np.float32)
     q, other = plate_quad(100, 80, 60, 20), plate_quad(285, 165, 60, 20)
-    for (y, x, v, quad) in ((20, 25, 0.9, q), (20, 26, 0.85, q), (41, 71, 0.2, other)):   # two peaks on one plate, a weak plate
+    for (y, x, v, quad) in ((20, 25, 0.9, q), (20, 29, 0.85, q), (41, 71, 0.2, other)):   # two peaks on one plate, a weak plate
         centre = np.array([(x + 0.5) * STRIDE, (y + 0.5) * STRIDE])
         off[:, y, x] = ((quad - centre) / 64).reshape(8)
         heat[y, x] = v

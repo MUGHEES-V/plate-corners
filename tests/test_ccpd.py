@@ -18,6 +18,6 @@ def test_a_folder_in_front_of_the_name_is_ignored():
 
 
 def test_other_names_are_refused():
-    for bad in ("photo.jpg", "0-0_0-1&1_2&2-1&1_2&2_3&3-0_0-63-89.jpg", NAME.replace("386&473_177&454_154&383_363&402", "1&1_2&2_3&3")):
+    for bad in ("photo.jpg", NAME.rsplit("-", 1)[0] + ".jpg", "0-0_0-1&1_2&2-1&1_2&2_3&3-0_0-63-89.jpg", NAME.replace("386&473_177&454_154&383_363&402", "1&1_2&2_3&3")):
         with pytest.raises(ValueError):
             parse_name(bad)

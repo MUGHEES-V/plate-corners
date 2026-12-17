@@ -66,3 +66,15 @@ def test_onnx_file_agrees_with_torch_at_two_sizes(tmp_path):
         with torch.no_grad():
             th, to = net(torch.from_numpy(x))
         assert scale == s2 and np.abs(heat - th[0, 0].numpy()).max() < 1e-4 and np.abs(off - to[0].numpy()).max() < 1e-3
+
+
+def test_cells_next_to_a_plate_centre_are_punished_lightly():
+    target = torch.zeros(1, 1, 9, 9)
+    target[0, 0, 4, 4] = 1.0
+    target[0, 0, 4, 5] = 0.6
+    low = torch.full((1, 1, 9, 9), -6.0)
+    a = low.clone(); a[0, 0, 4, 4] = 2.2
+    b = a.clone(); b[0, 0, 4, 5] = 1.4                      # a confident neighbour: sigmoid 0.8 where the target is 0.6
+    assert focal_loss(b, target) < 0.1
+    c = a.clone(); c[0, 0, 0, 0] = 1.4                       # the same confidence far from the plate is a mistake
+    assert focal_loss(c, target) > 0.5

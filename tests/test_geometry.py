@@ -3,7 +3,7 @@ import itertools
 import numpy as np
 import pytest
 
-from platecorners.geometry import (area, bbox, box_quad, covered, height, order_corners, quad_iou, region, width)
+from platecorners.geometry import (area, box_iou, bbox, box_quad, covered, height, order_corners, quad_iou, region, width)
 from scene import plate_quad
 
 RECT = np.array([[10, 20], [110, 20], [110, 50], [10, 50]], float)
@@ -80,3 +80,9 @@ def test_box_of_a_tilted_quad_blurs_more():
     shape = (200, 300)
     assert region([q], shape, 0.1, as_box=True).sum() > 1.2 * region([q], shape, 0.1).sum()
     assert box_quad(bbox(q)).shape == (4, 2)
+
+
+def test_box_iou():
+    assert box_iou((0, 0, 10, 10), (5, 0, 15, 10)) == pytest.approx(1 / 3)
+    assert box_iou((0, 0, 10, 10), (0, 0, 10, 10)) == 1.0
+    assert box_iou((0, 0, 10, 10), (20, 20, 30, 30)) == 0.0
