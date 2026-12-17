@@ -3,6 +3,6 @@
  "model": "a",
  "size": 800,
  "threshold": 0.5,
- "grow": 0.4,
+ "grow": 0.5,
  "grow_box": 0.4
 }
