@@ -1,0 +1,9 @@
+{
+ "note": "Tuning composites only (500 pictures, network A at the frozen size and threshold). I looked at the contact sheet of all 16 false positives by eye and put each in one group. The sheet shows plates and is not in the repo.",
+ "false_positives": 16,
+ "unlabelled_plate_clearly_readable": 3,
+ "green_or_pasted_car_part_no_plate": 9,
+ "background_texture_or_paste_edge": 3,
+ "unclear": 1,
+ "reading": "3 of 16 are real plates that the labels miss (a plate-free window cut from a photo can hold a second plate). So the precision printed in the tables is slightly low. 9 of 16 are pieces of cars, mostly green or white bodies, where the network sees a plate-like shape: those are true errors."
+}
