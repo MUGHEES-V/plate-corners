@@ -24,6 +24,10 @@ def ci(v, pct=True, digits=1):
 
 
 def main() -> int:
+    global R
+    import sys
+    if len(sys.argv) > 1:                 # a folder of result files, for a trial on stand-in output
+        R = Path(sys.argv[1])
     h = load("heldout.json")
     tune = load("tuning.json")
     cpu = load("cpu.json")

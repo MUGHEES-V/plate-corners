@@ -71,6 +71,7 @@ def main() -> int:
     ap.add_argument("--cache", type=Path, default=Path("cache/heldout"))
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--part", choices=["all"], default="all")
+    ap.add_argument("--oi-side", choices=["test", "val"], default="test", help="val only for a trial run on tuning-side photos")
     a = ap.parse_args()
     if a.out.exists():
         print(f"{a.out} exists: the held-out run is made once. Nothing was run.", file=sys.stderr)
@@ -141,8 +142,8 @@ def main() -> int:
     result["native"] = native
 
     # 3. Open Images test photos
-    oi_plates = _data.oi_photos(a.oi, "test", "plates")
-    oi_neg = _data.oi_photos(a.oi, "test", "verified_negative") + _data.oi_photos(a.oi, "test", "background")
+    oi_plates = _data.oi_photos(a.oi, a.oi_side, "plates")
+    oi_neg = _data.oi_photos(a.oi, a.oi_side, "verified_negative") + _data.oi_photos(a.oi, a.oi_side, "background")
     oitems, otruths = [], {}
     for i, c in oi_plates:
         rgb = _data.read_rgb(a.oi / "images" / c["file"])
