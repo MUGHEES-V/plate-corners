@@ -1,0 +1,33 @@
+[project]
+name = "platecorners"
+version = "0.1.0"
+description = "Find every car number plate in a photo as four corner points, and blur it completely."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Muhammad Mughees Ul Haq" }]
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24", "opencv-python-headless>=4.8", "pillow>=10", "onnxruntime>=1.17"]
+
+[project.optional-dependencies]
+train = ["torch>=2.2", "torchvision>=0.17", "onnx>=1.15", "scipy>=1.10"]
+dev = ["pytest>=8", "torch>=2.2", "torchvision>=0.17", "onnx>=1.15"]
+
+[project.scripts]
+platecorners = "platecorners.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/MUGHEES-V/plate-corners"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["platecorners"]
+
+[tool.setuptools.package-data]
+platecorners = ["frozen.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests", "tools"]
