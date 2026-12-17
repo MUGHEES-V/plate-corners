@@ -66,7 +66,7 @@ def main() -> int:
             out["timing"][f"{'default' if threads is None else threads}_threads_size_{s}"] = {
                 "median_s": statistics.median(times), "p90_s": float(np.percentile(times, 90)), "blur_median_s": statistics.median(blur_times)}
             print(threads, s, round(statistics.median(times), 3), flush=True)
-    # the pass mark is for a 1280 x 720 photo: the composites are enlarged to that size, then scaled, run and blurred
+    # the pass mark is for a 1280 x 720 photo: the composites are that size already (the resize is a no-op safeguard)
     import cv2
     hd = [cv2.resize(p, (1280, 720), interpolation=cv2.INTER_LINEAR) for p in photos]
     for threads in (None, 1):

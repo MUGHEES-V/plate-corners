@@ -93,7 +93,7 @@ def main() -> int:
           f"Network A on the same pictures: recall {ci(same['recall'])}, precision {ci(same['precision'])}.")
     if cpu:
         print("\n### Time on the processor (tuning pictures)\n")
-        print(f"{cpu['processor']}; onnxruntime {cpu['onnxruntime']}; {cpu['photos']} tuning composites; the 1280 x 720 rows are the same photos enlarged to that size.\n")
+        print(f"{cpu['processor']}; onnxruntime {cpu['onnxruntime']}; {cpu['photos']} tuning composites, each 1280 x 720. The last two rows are the whole job (scaling, network, decoding, blur) at the frozen size.\n")
         print("| Threads, input size | Median seconds | 90th percentile | Blur, median |\n|---|---|---|---|")
         for k, v in cpu["timing"].items():
             print(f"| {k} | {v['median_s']:.3f} | {v['p90_s']:.3f} | {v['blur_median_s']:.3f} |" if 'blur_median_s' in v else f"| {k} | {v['median_s']:.3f} | {v['p90_s']:.3f} | included |")

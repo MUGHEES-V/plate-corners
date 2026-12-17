@@ -164,3 +164,21 @@ photo is at least 0.95 (the top band; 44 photos, 22 of which share a plate). A c
 plate in it comes from a near-twin photo. The characters themselves never leave the scan; only counts are written. The
 pass marks do not change. The reader should know that 35 per cent of the official test photos share a car with the
 training side, which is why the cleaned figure is the more honest one for the CCPD2020 test.
+
+## After the held-out run, 17 December 2026
+
+The run was made once, with `tools/evaluate.py`, on the processor. Marks 1, 4, 6, 7, 9 and 10 were met. Marks 2, 3, 5 and 8
+were missed (the README gives the numbers). Nothing was changed afterwards. What differs from the text above:
+
+- Tuning, embedding and the held-out run ran on the processor, not the GPU, because another job held the GPU lock. Only
+  the two trainings used the GPU. The result does not depend on the device beyond rounding.
+- Training used about 29 GPU minutes in all, far below the budget.
+- Open Images: 246 photos with plates (331 plates) and 314 photos without plates on the test side, and 254 training and 64
+  tuning backgrounds, not the 300, 400 and 400 planned. About 235 downloads failed (Flickr refused or the photo was gone).
+  Almost all of the downloaded photos are 640 px copies, because the originals were refused, so the MD5 check could not
+  be made for them.
+- The near-twin rule is the one in Amendment 2. I looked at 6 of the 20 contact sheets.
+- Before the run, `tools/evaluate.py` was tried on the tuning side with stand-in files (CCPD2020 `val` photos in a
+  scratch folder named `test`, Open Images `val` photos), to check that it and `tools/tables.py` ran to the end. The
+  options `--oi-side` and a results folder for `tools/tables.py` were added for that. No test photo was used.
+- Mark 9 was timed on the tuning composites, which are 1280 x 720 already.
