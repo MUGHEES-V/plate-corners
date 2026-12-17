@@ -55,12 +55,15 @@ def background(rgb: np.ndarray, cw: int, ch: int, rng: np.random.Generator) -> t
     return big[y:y + ch, x:x + cw].copy(), s
 
 
-def _window(rng, quad, shape, context):
-    """Crop rectangle (x0, y0, x1, y1) around the plate, `context` times its width wide, inside the photo."""
+def _window(rng, quad, shape, context, limit=None):
+    """Crop rectangle (x0, y0, x1, y1) around the plate, `context` times its width wide, inside the photo.
+    `limit` is the most (width, height) the window may have, in photo pixels, so that a piece is never larger than the canvas."""
     h, w = shape
     bx0, by0, bx1, by1 = bbox(quad)
     ww = width(quad) * rng.uniform(*context)
     wh = max(ww * rng.uniform(0.45, 0.9), height(quad) * 2.5)
+    if limit is not None:
+        ww, wh = min(ww, max(limit[0], (bx1 - bx0) + 8)), min(wh, max(limit[1], (by1 - by0) + 8))
     cx = (bx0 + bx1) / 2 + rng.uniform(-0.3, 0.3) * ww
     cy = (by0 + by1) / 2 + rng.uniform(-0.3, 0.3) * wh
     x0, x1 = min(cx - ww / 2, bx0 - 2), max(cx + ww / 2, bx1 + 2)
@@ -68,13 +71,15 @@ def _window(rng, quad, shape, context):
     return int(max(0, np.floor(x0))), int(max(0, np.floor(y0))), int(min(w, np.ceil(x1))), int(min(h, np.ceil(y1)))
 
 
-def _free_window(rng, quad, shape, context):
+def _free_window(rng, quad, shape, context, limit=None):
     """A window of the photo that does not touch the plate's box, or None."""
     h, w = shape
     bx0, by0, bx1, by1 = bbox(quad)
     ww = width(quad) * rng.uniform(*context)
     wh = max(ww * rng.uniform(0.45, 0.9), height(quad) * 2.5)
     ww, wh = min(ww, w), min(wh, h)
+    if limit is not None:
+        ww, wh = min(ww, limit[0]), min(wh, limit[1])
     for _ in range(30):
         x0, y0 = rng.uniform(0, w - ww), rng.uniform(0, h - wh)
         if x0 + ww < bx0 - 6 or x0 > bx1 + 6 or y0 + wh < by0 - 6 or y0 > by1 + 6:
@@ -89,14 +94,15 @@ def _feather(h: int, w: int) -> np.ndarray:
     return np.clip(np.minimum(yy, xx) / f, 0, 1).astype(np.float32)
 
 
-def cut_piece(rng, src: Source, target_width: float | None, context=(2.5, 8.0), augment=False, free=False):
+def cut_piece(rng, src: Source, target_width: float | None, context=(2.5, 8.0), augment=False, free=False, canvas=None):
     """A pasteable piece: (rgb float32, alpha, plate quad in piece pixels or None for a plate-free piece)."""
     full_w = width(src.quad)
     s = (target_width / full_w) if target_width else rng.uniform(0.2, 0.6)
     reduce = 2 if s <= 0.5 else 1
     img = src.load(reduce)
     q = src.quad / reduce                                              # the loaded photo is 1/reduce of full size
-    win = _free_window(rng, q, img.shape[:2], context) if free else _window(rng, q, img.shape[:2], context)
+    limit = None if canvas is None else (canvas[0] / (s * reduce), canvas[1] / (s * reduce))
+    win = _free_window(rng, q, img.shape[:2], context, limit) if free else _window(rng, q, img.shape[:2], context, limit)
     if win is None:
         return None
     x0, y0, x1, y1 = win
@@ -144,7 +150,7 @@ def compose(rng: np.random.Generator, canvas: tuple[int, int], sources: list[Sou
     for has_plate in jobs:
         index = int(rng.integers(len(sources)))
         src = sources[index]
-        got = cut_piece(rng, src, log_uniform(rng, *widths) if has_plate else log_uniform(rng, *widths), context, augment, free=not has_plate)
+        got = cut_piece(rng, src, log_uniform(rng, *widths) if has_plate else log_uniform(rng, *widths), context, augment, free=not has_plate, canvas=canvas)
         if got is None:
             continue
         piece, alpha, quad = got

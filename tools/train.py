@@ -27,6 +27,10 @@ COUNTS = [0, 1, 2, 3, 4]
 COUNT_P = [0.12, 0.38, 0.25, 0.15, 0.10]
 
 
+def quiet_threads(_):
+    cv2.setNumThreads(1)                                         # six workers already use the cores
+
+
 class Pictures(Dataset):
     def __init__(self, sources, backgrounds, steps: int, canvas, widths, seed: int, start: int = 0):
         self.sources, self.paths, self.steps = sources, backgrounds, steps
@@ -86,7 +90,7 @@ def main() -> int:
     warm = 300
     lr_at = lambda it: a.lr * min(1, (it + 1) / warm) * (0.5 * (1 + math.cos(math.pi * it / a.iters)) * 0.98 + 0.02)
     data = Pictures(sources, bgs, (a.iters - done) * a.batch, a.canvas, a.widths, a.seed, start=done * a.batch)
-    loader = DataLoader(data, batch_size=a.batch, shuffle=False, num_workers=a.workers, pin_memory=True, persistent_workers=True, drop_last=True)
+    loader = DataLoader(data, batch_size=a.batch, shuffle=False, num_workers=a.workers, pin_memory=True, persistent_workers=True, drop_last=True, worker_init_fn=quiet_threads)
     t0, acc = time.time(), np.zeros(2)
     net.train()
     for step, (img, heat, off, weight) in enumerate(loader, start=done):
