@@ -16,7 +16,7 @@ from platecorners.net import PlateNet
 from platecorners.score import photo_record, ratio_ci
 
 SIZES = [160, 224, 320, 448, 640, 800, 1024, 1280, 1600]
-GROWTHS = [0.0, 0.02, 0.04, 0.06, 0.08, 0.10, 0.15, 0.20, 0.30, 0.40]
+GROWTHS = [0.0, 0.02, 0.04, 0.06, 0.08, 0.10, 0.15, 0.20, 0.30, 0.40, 0.50, 0.60, 0.80]
 BIN_EDGES = [0, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 1e9]          # plate width at the network input, pixels
 MIN_WIDTH = 24                                                       # plates at least this wide at the input are "findable"
 FLOOR = 0.05                                                         # predictions weaker than this are never kept

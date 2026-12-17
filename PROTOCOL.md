@@ -128,3 +128,18 @@ intervals are reported next to them.
 10. The classic baseline's recall is at least 30 points below the network's on the same first 400 composite pictures.
 
 Model B has no mark. The run is made once. Whatever it shows is reported, and nothing is changed afterwards.
+
+## Amendment 1, 17 December 2026, before the held-out run and before any test picture was used
+
+The first tuning pass (tools/tune.py on the 500 tuning pictures, both networks trained) gave, for network A: size 800
+(F1 0.981; 1024 and 1280 give 0.985, 160 gives 0.640), score threshold 0.5. For the growth, the protocol rule
+("smallest fraction at which at least 98 per cent of found plates are fully covered") was not met by any fraction on the
+grid: at 0.40, the top of the grid, 95.8 per cent of found plates were fully covered by the quad and 98.3 per cent by the
+box. The protocol did not say what to do then, and the script took the largest fraction.
+
+Because "fully covered" is strict (one pixel of the labelled plate outside the blur is a failure) and because a
+quad and a box cannot be compared at one growth when they do not reach the same coverage, I extend the grid with 0.50,
+0.60 and 0.80 and run the tuning again. The rule stays as written. If the rule is still not met at 0.80, the largest
+fraction is taken and this is reported. The comparison of quad and box at matching coverage (the cost of each at the
+smallest growth that reaches a given coverage on the tuning pictures) is added to the report. The pass marks do not
+change. The first pass is kept in the tuning file's history only through this note; the numbers above are from it.

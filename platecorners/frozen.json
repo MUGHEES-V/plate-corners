@@ -1,1 +1,8 @@
-{"state": "not tuned yet", "size": 1024, "threshold": 0.3, "grow": 0.1}
+{
+ "state": "tuned on the 500 composite tuning pictures, see results/tuning.json",
+ "model": "a",
+ "size": 800,
+ "threshold": 0.5,
+ "grow": 0.4,
+ "grow_box": 0.4
+}
