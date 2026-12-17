@@ -25,14 +25,22 @@ class Source:
     key: object = None
 
 
-def file_loader(path) -> Callable[[int], np.ndarray]:
-    def load(reduce: int = 1):
+class FileLoader:
+    """Reads a photo from a file, at full size or half size. A class and not a closure, so that data-loader workers can be started on Windows."""
+
+    def __init__(self, path):
+        self.path = str(path)
+
+    def __call__(self, reduce: int = 1):
         flag = cv2.IMREAD_REDUCED_COLOR_2 if reduce == 2 else cv2.IMREAD_COLOR
-        img = cv2.imread(str(path), flag)
+        img = cv2.imread(self.path, flag)
         if img is None:
-            raise OSError(f"cannot read {path}")
+            raise OSError(f"cannot read {self.path}")
         return cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
-    return load
+
+
+def file_loader(path) -> Callable[[int], np.ndarray]:
+    return FileLoader(path)
 
 
 def array_loader(rgb: np.ndarray) -> Callable[[int], np.ndarray]:
