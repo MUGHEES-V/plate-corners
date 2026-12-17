@@ -94,11 +94,12 @@ on CCPD2020 is a lower bound: a photo can show a second plate in the background 
 tuning pictures I looked at all 16 false positives and 3 of them were real plates the labels missed.
 
 **Near-twins.** CCPD2020 has the same cars many times. The plate characters of 1,777 of the 5,006 official test photos
-(35%) also appear in `train` or `val`, and 44 more are within 0.95 DINOv2 similarity of a photo there (22 of those share a
-plate). A near-twin is a test photo that is either. The cleaned figures above leave them out, and the answer does not
-move: 96.7% against 97.0% on the composites, 96.5% against 96.5% on the CCPD photos. So, for this model, the repeated
-cars do not inflate the result. I looked at the contact sheets and found that the DINOv2 similarity alone does not find
-same-car pairs, only same-model pairs, so the plate characters are the main key. The details are in the protocol's second
+(35%) also appear in `train` or `val`. 44 test photos are within 0.95 DINOv2 similarity of a photo there, and 22 of those
+already share a plate, so the similarity adds 22 more: 1,799 in all. A near-twin is a test photo that is either. The
+cleaned figures above leave the 1,799 out, and the answer does not move: 96.7% against 97.0% on the composites, 96.5%
+against 96.5% on the CCPD photos. So, for this model, the repeated cars do not inflate the result. I looked at 6 of the 20
+contact sheets of pairs, all from the higher bands of similarity, and the DINOv2 similarity found pairs of the same car
+model rather than the same car, so the plate characters are the main key. The details are in the protocol's second
 amendment.
 
 **A simple baseline is far behind.** A classic edge-and-contour finder with no training finds 21.1% (18.3 to 24.2) of the
@@ -167,9 +168,10 @@ top left, top right, bottom right, bottom left). `find` writes only the JSON. Op
 `--fail-if-none`. Exit codes: 0 done (a notice is printed when no plate was found), 2 a bad command line, an unreadable
 photo or a missing model, 3 no plate found with `--fail-if-none` (nothing is written).
 
-`tools/fetch_model.py` downloads the model from a release of this repository and checks its SHA-256 (`tools/model.sha256`).
-I have not published that release, so until it exists the command will fail. To make the file yourself, train it (below)
-and run `tools/bench_cpu.py`, which exports it.
+`tools/fetch_model.py` downloads the trained network A (11.7 MB) from the
+[v0.1.0 release](https://github.com/MUGHEES-V/plate-corners/releases/tag/v0.1.0) of this repository and checks its SHA-256
+against `tools/model.sha256`. It is network A as measured above, exported to ONNX (the held-out run used the PyTorch
+weights; the export agrees with them on the 40 pictures checked), and it has seen only green Chinese plates. To make the file yourself, train it (below) and run `tools/bench_cpu.py`, which exports it.
 
 ```python
 from platecorners.infer import OnnxPlates
