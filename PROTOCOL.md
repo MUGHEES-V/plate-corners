@@ -143,3 +143,24 @@ quad and a box cannot be compared at one growth when they do not reach the same 
 fraction is taken and this is reported. The comparison of quad and box at matching coverage (the cost of each at the
 smallest growth that reaches a given coverage on the tuning pictures) is added to the report. The pass marks do not
 change. The first pass is kept in the tuning file's history only through this note; the numbers above are from it.
+
+## Amendment 2, 17 December 2026, before the held-out run and before any test photo was run through a detector
+
+The tuning rerun with the longer grid gave, for network A: size 800, threshold 0.5, growth 0.50 for the quad blur and
+0.40 for the box blur (network B: size 640, threshold 0.6, growth 0.8). Network A is the frozen model (`platecorners/
+frozen.json`, committed with the tuning result).
+
+The embeddings are made and the contact sheets looked at. The rule for the leakage threshold ("the lowest band in which
+at least 10 of the 12 pairs show the same car or the same scene from the same camera position") is met by no band. I looked
+at 6 of the 20 sheets (band 0.75 sheet 0, 0.85 sheet 0, both sheets of 0.90 and of 0.95), all the high ones. Almost every
+pair, even at 0.95 and above, is two different cars of the same model, parked in similar places. Only 2 of the 36 pairs
+looked at were the same car. DINOv2 similarity finds the same model of car, not the same car. The lower bands are
+less similar, so they cannot meet the rule either. The judgement is written in `results/leakage_eye.json`.
+
+What does find the same car is the second key. The plate characters of the test photo are in `train` or `val` for
+1,777 of the 5,006 test photos. The rule I use instead, fixed here before any held-out run: a CCPD2020 test photo is a
+near-twin when its plate characters also appear in `train` or `val`, or when its largest similarity to a `train` or `val`
+photo is at least 0.95 (the top band; 44 photos, 22 of which share a plate). A composite picture is a near-twin when any
+plate in it comes from a near-twin photo. The characters themselves never leave the scan; only counts are written. The
+pass marks do not change. The reader should know that 35 per cent of the official test photos share a car with the
+training side, which is why the cleaned figure is the more honest one for the CCPD2020 test.

@@ -1,0 +1,14 @@
+{
+ "note": "My judgement of the contact sheets (pairs of a test photo and its nearest train or val photo). Written by hand after looking at the sheets; the sheets show plates and are not in the repo.",
+ "rule": "the lowest 0.05 band with at least 10 of 12 pairs showing the same car or the same scene from the same camera position",
+ "sheets_looked_at": {
+  "0.75 (sheet 0 of 2)": {"pairs": 6, "same_car": 0, "comment": "same model of car at best, different cars"},
+  "0.85 (sheet 0 of 2)": {"pairs": 6, "same_car": 1, "comment": "one pair is the same red car; the rest are different cars of one model"},
+  "0.90 (sheet 0 of 2)": {"pairs": 6, "same_car": 0, "comment": "different cars of one model, some with near-miss plate characters"},
+  "0.90 (sheet 1 of 2)": {"pairs": 6, "same_car": 0, "comment": "different cars of one model"},
+  "0.95 (sheet 0 of 2)": {"pairs": 6, "same_car": 0, "comment": "different cars of one model"},
+  "0.95 (sheet 1 of 2)": {"pairs": 6, "same_car": 1, "comment": "one pair is the same car at the same spot; the rest are different cars of one model"}
+ },
+ "sheets_not_looked_at": ["0.50 to 0.70 (both sheets each)", "0.75 sheet 1", "0.80 (both)", "0.85 sheet 1"],
+ "result": "no band meets the rule. The embedding finds the same model of car, not the same car. The plate characters are used as the main key and 0.95 as a similarity threshold; see Amendment 2 in PROTOCOL.md."
+}

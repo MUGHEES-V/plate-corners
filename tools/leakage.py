@@ -129,7 +129,9 @@ def scan(args) -> int:
         out["test_photos_whose_plate_is_also_in_train_or_val"] = int(same.sum())
         out["of_those_flagged_by_similarity"] = int((same & flagged).sum())
         out["flagged_but_plate_not_seen"] = int((flagged & ~same).sum())
-    np.save(args.flags_out, flagged) if args.flags_out else None
+    if keys:
+        out["near_twins_by_similarity_or_plate"] = int((flagged | same).sum())
+    np.save(args.flags_out, (flagged | same) if keys else flagged) if args.flags_out else None
     if args.out:
         args.out.write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(json.dumps(out, indent=1))
