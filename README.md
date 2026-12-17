@@ -7,8 +7,9 @@ Find every car number plate in a photo as four corner points, so the whole plate
 The model finds one plate or several, or none, and gives each as four corners in a fixed order (top left, top right,
 bottom right, bottom left, as the plate is read). It does this with a small network written in plain PyTorch and run
 through ONNX Runtime on an ordinary processor, in 25 ms for a 1280 x 720 photo on my PC. **It only knows green Chinese
-plates.** On held-out CCPD2020 photos it finds 96.5 per cent of them, and on a different source of photos (Open Images)
-with plates of other countries it finds none. That limit is the main fact about this repo.
+plates.** On held-out CCPD2020 photos it finds 96.5 per cent of them. On a different source of photos (Open Images) with
+plates of other countries it finds none of 331 at its frozen input size, and 6 at the best other size. That limit is the
+main fact about this repo.
 
 The photo above is a Wikimedia Commons photo that no part of my data came from. The blur and the green outline are the
 model's. Read it as an example, not a measurement.
@@ -17,7 +18,8 @@ model's. Read it as an example, not a measurement.
 
 All figures come from one held-out run on 17 December 2026, made after the settings were frozen. The marks were written
 first, in [PROTOCOL.md](PROTOCOL.md). Six of the ten were met and four were missed. Every table below is printed by
-`python tools/tables.py` from the files in `results/`; nothing is typed by hand.
+`python tools/tables.py` from the files in `results/`, and the figures in the text come from the same files, except the
+download counts under "What was run", which come from the photo manifest that `tools/fetch_oi.py` writes.
 
 Frozen on the tuning pictures: input size 800, score threshold 0.5, and the quad grown by 0.5 of its own height before
 the blur.
@@ -73,9 +75,10 @@ is inside the blur. 2,212 plates, found ones only, network A at 800:
 
 With no growth, only 9.9% of the plates found are fully covered. At 0.5 it is 98.2%, which is 88 points more for
 about 1 point more of the photo blurred. The quad does not beat the box in the way I had expected. At the same growth
-it blurs less of the photo, but it also covers fewer plates, so at the same coverage the two cost about the same: the
-rule picked 0.5 for the quad and 0.4 for the box, and those cost 1.77% and 1.75% of the photo. The tuning rule asks for
-98% of found plates covered. The box reached 97.7% at 0.4 on the test set.
+it blurs less of the photo, but it also covers fewer plates. At the growth the tuning rule picked for each (0.5 for the
+quad, 0.4 for the box), the quad covers 98.2% for 1.77% of the photo and the box 97.7% for 1.75%: the box is a little
+cheaper and covers a little less, so the quad gives no saving. The rule asks for 98% of found plates covered on the
+tuning pictures.
 
 ![The same plate blurred as a quad (left) and as a box (right), each outlined in white](media/quad_versus_box.jpg)
 
@@ -214,14 +217,28 @@ The tests draw plates on a plain picture, so they need no data and no GPU. They 
 decoding, the picture composition, the scoring, the blur, the command line, and an ONNX export that is checked against
 PyTorch on a tiny network.
 
-To repeat the measurements: get CCPD2020 and the Open Images v5 files (below), then `tools/fetch_oi.py`,
+## Data
+
+None of the data is in this repo. To repeat the measurements you need:
+
+- CCPD2020 (`train`, `val` and `test`, the green-plate set), from the links in the
+  [CCPD repository](https://github.com/detectRecog/CCPD). The four corners and the plate characters are read from each
+  file name (`platecorners/ccpd.py`).
+- From [Open Images V5](https://storage.googleapis.com/openimages/web/index.html), the validation and test files
+  `*-images-with-rotation.csv`, `*-annotations-bbox.csv` and `*-annotations-human-imagelabels-boxable.csv`, and
+  `class-descriptions-boxable.csv`. `tools/fetch_oi.py` picks the photos with a fixed seed and downloads them.
+
+The split is in [PROTOCOL.md](PROTOCOL.md): `train` for training, `val` for tuning, `test` once.
+
+To repeat the measurements: with the data above, run `tools/fetch_oi.py`,
 `tools/make_sets.py`, `tools/train.py`, `tools/tune.py`, `tools/leakage.py`, `tools/bench_cpu.py`, `tools/evaluate.py` and
 `tools/tables.py`. The held-out script refuses to run twice. Paths are arguments to every script.
 
 ## What was run, December 2026
 
-- 65 tests, and 47 of 47 deliberate mistakes caught, on Windows with Python 3.12, and a workflow file for GitHub's Linux machines with Python
-  3.11 and 3.13 that I have not seen run.
+- 65 tests, and 47 of 47 deliberate mistakes caught, on Windows with Python 3.12, and the same on GitHub's Linux machines
+  with Python 3.11 and 3.13 ([run 50084682931](https://github.com/MUGHEES-V/plate-corners/actions/runs/50084682931),
+  17 December 2026).
 - Two networks, both trained on one GPU: network A 12,000 steps of 32 pictures (24 minutes), plates 8 to 240 px, and
   network B 6,000 steps (5 minutes), plates 6 to 60 px. This is far below the 3-hour training budget in the protocol.
 - Tuning on 500 composite pictures made from CCPD2020 `val` photos, 928 plates (`results/tuning.json`): the size, the
@@ -256,7 +273,8 @@ public data. It has no code, pictures or figures from that work.
   privacy. None of its pictures are in this repo. I did not use RodoSol-ALPR (the copy I found says non-commercial) or
   UFPR-ALPR (needs a signed request).
 - Other-source test and backgrounds: [Open Images V5](https://storage.googleapis.com/openimages/web/index.html). Photos are
-  CC BY 2.0 per photo, as the file's licence column says, with their authors listed in the manifest I made; I did not
+  CC BY 2.0 per photo, as the file's licence column says, with their authors listed in the `manifest.json` that
+  `tools/fetch_oi.py` writes (not in this repo); I did not
   read the page for the annotations' CC BY 4.0 licence. None of its pictures are in this repo.
 - Embeddings for the leakage scan: [DINOv2-small](https://huggingface.co/facebook/dinov2-small), Apache-2.0 on its model
   card. Its code and weights are not in this repo.
