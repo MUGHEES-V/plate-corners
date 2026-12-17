@@ -25,24 +25,30 @@ MODEL = "facebook/dinov2-small"
 INPUT = (224, 350)                      # height, width: both multiples of the patch size 14
 
 
+MEAN, STD = np.array([0.485, 0.456, 0.406], np.float32), np.array([0.229, 0.224, 0.225], np.float32)
+
+
+class Photos:
+    """CCPD photos, read at half size and squeezed to the embedding model's input. Module level so that workers can start on Windows."""
+
+    def __init__(self, files):
+        self.files = files
+
+    def __len__(self):
+        return len(self.files)
+
+    def __getitem__(self, i):
+        import torch
+        img = cv2.imread(str(self.files[i]), cv2.IMREAD_REDUCED_COLOR_2)[:, :, ::-1]
+        img = cv2.resize(img, (INPUT[1], INPUT[0]), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+        return torch.from_numpy(((img - MEAN) / STD).transpose(2, 0, 1))
+
+
 def embed(args) -> int:
     import torch
     from transformers import AutoModel
     model = AutoModel.from_pretrained(MODEL).cuda().eval().half()
-    mean, std = np.array([0.485, 0.456, 0.406], np.float32), np.array([0.229, 0.224, 0.225], np.float32)
     args.out.mkdir(parents=True, exist_ok=True)
-
-    class Photos(torch.utils.data.Dataset):
-        def __init__(self, files):
-            self.files = files
-
-        def __len__(self):
-            return len(self.files)
-
-        def __getitem__(self, i):
-            img = cv2.imread(str(self.files[i]), cv2.IMREAD_REDUCED_COLOR_2)[:, :, ::-1]
-            img = cv2.resize(img, (INPUT[1], INPUT[0]), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
-            return torch.from_numpy(((img - mean) / std).transpose(2, 0, 1))
 
     for split in ("train", "val", "test"):
         files = _data.ccpd_files(args.ccpd, split)
