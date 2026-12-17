@@ -1,0 +1,81 @@
+{
+ "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+ "onnxruntime": "1.32.0",
+ "torch": "2.16.0+cu132",
+ "photos": 40,
+ "frozen": {
+  "state": "tuned on the 500 composite tuning pictures, see results/tuning.json",
+  "model": "a",
+  "size": 800,
+  "threshold": 0.5,
+  "grow": 0.5,
+  "grow_box": 0.4
+ },
+ "parity": {
+  "size": 800,
+  "pictures_with_a_different_plate_count": 0,
+  "largest_corner_difference_px": 2.4414062636424205e-05
+ },
+ "timing": {
+  "default_threads_size_320": {
+   "median_s": 0.004820649992325343,
+   "p90_s": 0.0056002200013608675,
+   "blur_median_s": 0.00391920000402024
+  },
+  "default_threads_size_640": {
+   "median_s": 0.01453149999724701,
+   "p90_s": 0.015707279993512204,
+   "blur_median_s": 0.005246400003670715
+  },
+  "default_threads_size_800": {
+   "median_s": 0.022750000011001248,
+   "p90_s": 0.02569235000119079,
+   "blur_median_s": 0.00594305000413442
+  },
+  "default_threads_size_1024": {
+   "median_s": 0.032988200000545476,
+   "p90_s": 0.0343877200037241,
+   "blur_median_s": 0.0044144500061520375
+  },
+  "default_threads_size_1280": {
+   "median_s": 0.05258785000478383,
+   "p90_s": 0.05502962000173284,
+   "blur_median_s": 0.0047553499971400015
+  },
+  "1_threads_size_320": {
+   "median_s": 0.015670599997974932,
+   "p90_s": 0.01612984999374021,
+   "blur_median_s": 0.0033891000057337806
+  },
+  "1_threads_size_640": {
+   "median_s": 0.05817600000591483,
+   "p90_s": 0.059493190002103805,
+   "blur_median_s": 0.0035340499962330796
+  },
+  "1_threads_size_800": {
+   "median_s": 0.09161889999813866,
+   "p90_s": 0.09277118999598315,
+   "blur_median_s": 0.003631749998021405
+  },
+  "1_threads_size_1024": {
+   "median_s": 0.14135559999704128,
+   "p90_s": 0.1437138900058926,
+   "blur_median_s": 0.003656150001916103
+  },
+  "1_threads_size_1280": {
+   "median_s": 0.2290031500015175,
+   "p90_s": 0.23057178000017303,
+   "blur_median_s": 0.0038035500037949532
+  },
+  "photo_1280x720_default_threads_whole": {
+   "median_s": 0.025286449999839533,
+   "p90_s": 0.0607279099902371,
+   "size": 800
+  },
+  "photo_1280x720_1_threads_whole": {
+   "median_s": 0.09624985000846209,
+   "p90_s": 0.12341356000397355,
+   "size": 800
+  }
+ }
+}

@@ -89,10 +89,10 @@ def main() -> int:
           f"Network A on the same pictures: recall {ci(same['recall'])}, precision {ci(same['precision'])}.")
     if cpu:
         print("\n### Time on the processor (tuning pictures)\n")
-        print(f"{cpu['processor']}; onnxruntime {cpu['onnxruntime']}; {cpu['photos']} photos of 1280 x 720.\n")
+        print(f"{cpu['processor']}; onnxruntime {cpu['onnxruntime']}; {cpu['photos']} tuning composites; the 1280 x 720 rows are the same photos enlarged to that size.\n")
         print("| Threads, input size | Median seconds | 90th percentile | Blur, median |\n|---|---|---|---|")
         for k, v in cpu["timing"].items():
-            print(f"| {k} | {v['median_s']:.3f} | {v['p90_s']:.3f} | {v['blur_median_s']:.3f} |")
+            print(f"| {k} | {v['median_s']:.3f} | {v['p90_s']:.3f} | {v['blur_median_s']:.3f} |" if 'blur_median_s' in v else f"| {k} | {v['median_s']:.3f} | {v['p90_s']:.3f} | included |")
         print(f"\nONNX against PyTorch at {cpu['parity']['size']}: {cpu['parity']['pictures_with_a_different_plate_count']} pictures with a different plate count, largest corner difference {cpu['parity']['largest_corner_difference_px']:.3f} px")
     if leak:
         print("\n### Near-twins\n")
@@ -119,7 +119,7 @@ def main() -> int:
         ("8 Open Images: recall 0.5 for plates 24 px or wider, at most 0.10 false positives per plate-free photo",
          ois["plate_photos"]["recall_width_at_least_24"] is not None and ois["plate_photos"]["recall_width_at_least_24"]["value"] >= 0.5 and ois["plate_free_photos"]["false_positives_per_picture"]["value"] <= 0.10),
         ("9 median time at most 1.0 s with the blur, ONNX agrees with PyTorch",
-         bool(cpu) and (cpu["timing"][f"default_threads_size_{S}"]["median_s"] + cpu["timing"][f"default_threads_size_{S}"]["blur_median_s"]) <= 1.0
+         bool(cpu) and (cpu["timing"]["photo_1280x720_default_threads_whole"]["median_s"]) <= 1.0
          and cpu["parity"]["pictures_with_a_different_plate_count"] == 0 and cpu["parity"]["largest_corner_difference_px"] <= 0.5),
         ("10 classic baseline at least 30 points below", same["recall"]["value"] - cl["analysis"]["recall"]["value"] >= 0.30),
     ]

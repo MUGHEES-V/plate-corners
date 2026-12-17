@@ -66,6 +66,21 @@ def main() -> int:
             out["timing"][f"{'default' if threads is None else threads}_threads_size_{s}"] = {
                 "median_s": statistics.median(times), "p90_s": float(np.percentile(times, 90)), "blur_median_s": statistics.median(blur_times)}
             print(threads, s, round(statistics.median(times), 3), flush=True)
+    # the pass mark is for a 1280 x 720 photo: the composites are enlarged to that size, then scaled, run and blurred
+    import cv2
+    hd = [cv2.resize(p, (1280, 720), interpolation=cv2.INTER_LINEAR) for p in photos]
+    for threads in (None, 1):
+        det = OnnxPlates(a.onnx, fz["size"], threads)
+        det(hd[0], fz["size"])
+        total = []
+        for rgb in hd:
+            t = time.perf_counter()
+            found = det(rgb, fz["size"], fz["threshold"])
+            blur_plates(rgb, [q for _, q in found], fz["grow"])
+            total.append(time.perf_counter() - t)
+        out["timing"][f"photo_1280x720_{'default' if threads is None else threads}_threads_whole"] = {
+            "median_s": statistics.median(total), "p90_s": float(np.percentile(total, 90)), "size": fz["size"]}
+        print("1280x720", threads, round(statistics.median(total), 3), flush=True)
     a.out.write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(json.dumps(out["parity"]))
     return 0
