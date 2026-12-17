@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 import cv2
@@ -47,7 +48,10 @@ class Photos:
 def embed(args) -> int:
     import torch
     from transformers import AutoModel
-    model = AutoModel.from_pretrained(MODEL).cuda().eval().half()
+    device = os.environ.get("PLATE_DEVICE", "cuda")
+    model = AutoModel.from_pretrained(MODEL).to(device).eval()
+    if device == "cuda":
+        model = model.half()
     args.out.mkdir(parents=True, exist_ok=True)
 
     for split in ("train", "val", "test"):
@@ -56,7 +60,7 @@ def embed(args) -> int:
         loader = torch.utils.data.DataLoader(Photos(files), batch_size=64, num_workers=6)
         with torch.no_grad():
             for x in loader:
-                v = model(pixel_values=x.cuda().half()).last_hidden_state[:, 0].float()
+                v = model(pixel_values=x.to(device).to(next(model.parameters()).dtype)).last_hidden_state[:, 0].float()
                 out.append(torch.nn.functional.normalize(v, dim=1).cpu().numpy())
         np.save(args.out / f"{split}.npy", np.concatenate(out))
         print(split, len(files), flush=True)

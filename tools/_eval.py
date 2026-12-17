@@ -3,6 +3,7 @@ turning the predictions into the numbers that are reported."""
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -19,24 +20,27 @@ SIZES = [160, 224, 320, 448, 640, 800, 1024, 1280, 1600]
 GROWTHS = [0.0, 0.02, 0.04, 0.06, 0.08, 0.10, 0.15, 0.20, 0.30, 0.40, 0.50, 0.60, 0.80]
 BIN_EDGES = [0, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 1e9]          # plate width at the network input, pixels
 MIN_WIDTH = 24                                                       # plates at least this wide at the input are "findable"
+DEVICE = os.environ.get("PLATE_DEVICE", "cuda")                    # "cpu" is fast enough for everything here
 FLOOR = 0.05                                                         # predictions weaker than this are never kept
 
 
-def load_net(path: Path, device: str = "cuda") -> PlateNet:
+def load_net(path: Path, device: str | None = None) -> PlateNet:
+    device = device or DEVICE
     net = PlateNet()
     net.load_state_dict(torch.load(path, map_location="cpu")["net"])
     return net.to(device).eval()
 
 
 @torch.no_grad()
-def predict(net: PlateNet, rgb: np.ndarray, size: int, device: str = "cuda"):
+def predict(net: PlateNet, rgb: np.ndarray, size: int, device: str | None = None):
+    device = device or DEVICE
     x, scale = letterbox(rgb, size)
     heat, off = net(torch.from_numpy(x).to(device))
     found = decode(heat[0, 0].cpu().numpy(), off[0].cpu().numpy(), FLOOR)
     return [(s, q / scale) for s, q in tidy(found)]
 
 
-def run_set(net, items, sizes, device: str = "cuda", log_every: int = 200):
+def run_set(net, items, sizes, device: str | None = None, log_every: int = 200):
     """items: [(key, loader returning rgb)]. Returns {key: {size: [(score, quad)]}} and {key: (h, w)}."""
     out, shapes = {}, {}
     for n, (key, load) in enumerate(items):
