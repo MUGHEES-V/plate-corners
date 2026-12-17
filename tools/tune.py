@@ -1,6 +1,6 @@
 """Tuning, on the tuning side only: the input size, the score threshold and the growth of the blurred quad.
 
-    python D:/github_work/gpu_run.py --name plate-corners-tune -- python tools/tune.py --ccpd data/ccpd2020 --sets data/sets/tune \
+    python tools/tune.py --ccpd data/ccpd2020 --sets data/sets/tune \
         --weights weights --out results/tuning.json --frozen platecorners/frozen.json
 
 Rules, as written in PROTOCOL.md:

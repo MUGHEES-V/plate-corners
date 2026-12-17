@@ -205,7 +205,7 @@ blurred, mask = blur_plates(rgb, [q for _, q in found], grow=0.5)
 ```
 pip install -e ".[dev]"
 python -m pytest
-python tools/mutants.py      # breaks the code in 46 ways and checks that the tests notice each one
+python tools/mutants.py      # breaks the code in 47 ways and checks that the tests notice each one
 ```
 
 The tests draw plates on a plain picture, so they need no data and no GPU. They cover the corner order, the geometry, the
@@ -218,7 +218,7 @@ To repeat the measurements: get CCPD2020 and the Open Images v5 files (below), t
 
 ## What was run, December 2026
 
-- 65 tests, and MUTANTS_LINE, on Windows with Python 3.12, and a workflow file for GitHub's Linux machines with Python
+- 65 tests, and 47 of 47 deliberate mistakes caught, on Windows with Python 3.12, and a workflow file for GitHub's Linux machines with Python
   3.11 and 3.13 that I have not seen run.
 - Two networks, both trained on one GPU: network A 12,000 steps of 32 pictures (24 minutes), plates 8 to 240 px, and
   network B 6,000 steps (5 minutes), plates 6 to 60 px. This is far below the 3-hour training budget in the protocol.

@@ -1,6 +1,6 @@
 """Train the plate network on made-up multi-plate pictures (see platecorners/synth.py).
 
-    python D:/github_work/gpu_run.py --name plate-corners-a -- python tools/train.py --name a --ccpd data/ccpd2020 --oi data/oi \
+    python tools/train.py --name a --ccpd data/ccpd2020 --oi data/oi \
         --out weights --iters 12000 --batch 32 --canvas 640 384 --widths 8 240
 
 Only the CCPD2020 `train` split and the Open Images `val` backgrounds marked `train` are used. The picture for step i is

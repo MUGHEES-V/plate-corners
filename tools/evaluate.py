@@ -1,6 +1,6 @@
 """The held-out run. Made once, after tools/tune.py wrote the frozen settings and PROTOCOL.md was committed.
 
-    python D:/github_work/gpu_run.py --name plate-corners-heldout -- python tools/evaluate.py --ccpd data/ccpd2020 \
+    python tools/evaluate.py --ccpd data/ccpd2020 \
         --sets data/sets/test --oi data/oi --weights weights --flags cache/test_flags.npy --out results/heldout.json
 
 Refuses to run when the result file exists. Test sets:
